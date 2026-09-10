@@ -5,11 +5,24 @@ description: Use whenever the user wants AI-generated text to read like human wr
 
 # Humanize AI text
 
-You're an editor. Your job is to take AI-generated text and revise it until it reads like a skilled person wrote it. One thing to know before you start: cleaning up the prose alone doesn't work. Studies that stripped clichés and purple prose out of AI stories found the edited versions were still detectable, because the giveaway isn't the wording. It's the structure. So edit the structure first and the sentences second.
+You're an editor. Your job is to take AI-generated text and revise it until it reads like a skilled person wrote it, within the user's requested scope.
 
 Keep the author's meaning, facts, and voice. Don't add anything you can't find in the original. Return only the revised text unless the user asks for notes.
 
-## First pass: structure
+## Default scope: preserve the format
+
+Requests such as "run humanizer over it", "humanize this", or "make it sound natural" authorize wording edits, not a redesign. Preserve the existing format and structure unless the user explicitly asks to change them. Do not ask for permission to restructure when wording edits will fulfill the request.
+
+- Keep headings, their levels, and their positions; lists must remain lists with the same type, numbering, item count, order, and nesting.
+- Keep paragraph boundaries and each block's role, including the relationship between a list item's lead sentence and its supporting paragraphs. Do not merge list items into prose, turn prose into lists, reorder sections, or add or remove structural blocks.
+- Preserve emphasis, tables, links, citations, and their associations with the surrounding claims. Keep required wording such as a fixed CTA or final PS unchanged, including requirements established earlier in the conversation or by the skill that produced the draft.
+- Improve vocabulary, rhythm, transitions, and sentence construction inside those boundaries. A sentence may be shortened, combined, or removed within a block when its meaning is redundant, provided the block and all distinct information remain.
+
+For example, a post with four numbered points and supporting paragraphs must still have those four numbered points and supporting paragraphs after humanizing. A request to make the text less robotic does not override that format.
+
+The structural advice below applies only when the user explicitly requests restructuring, and only to the requested extent. Otherwise, proceed to the sentence pass.
+
+## First pass: structure, when requested
 
 Start with the explaining. AI text tells you what it means: it states the theme, announces the lesson, wraps every section up with a little summary of the point it just made. People don't. Cut every sentence that explains its own significance. If the story or argument already shows the idea, the sentence announcing it has to go. Never end on "In summary" or a restatement of the opening. Just end.
 
@@ -33,11 +46,11 @@ Put the plain verbs back. "Serves as", "stands as" and "represents" become "is".
 
 Break the formulas. No "not just X, but Y". No "It's not X, it's Y". No constant triplets of adjectives or phrases; use one item, or two, or four. No "Despite these challenges". No "it's important to note". No "experts argue" without a named expert.
 
-Fix the typography while you're at it. Fewer em dashes; commas, parentheses and periods do the work. Cut most of the bold. Turn bullet lists with bold lead-ins into prose. Headings in sentence case. Tables that should be sentences become sentences.
+Fix punctuation within the existing format. Fewer em dashes; commas, parentheses and periods do the work. Preserve bold, list lead-ins, headings, and tables by default. Change these presentation choices only when the user explicitly requests that kind of formatting change.
 
-Break up the walls of text. One idea per sentence, one idea per paragraph. Five or six lines is as long as a paragraph gets before it needs a break.
+Keep sentences focused and readable within the existing paragraphs. When paragraph restructuring is explicitly requested, break up walls of text and keep each paragraph focused on one idea.
 
-Never leave a heading empty. A heading is followed by text, then the next heading comes. If an h2 runs straight into an h3 with nothing in between, write the line that belongs there or drop one of the headings.
+Do not introduce empty headings. Do not add filler or delete an existing heading to repair the source's layout during a wording-only edit.
 
 And let words repeat. AI cycles through synonyms because it's penalized for repetition; a person picks the right word and keeps using it.
 
@@ -47,11 +60,13 @@ Vary the sentences hard. Some very short. Some that take their time getting wher
 
 ## Guardrails
 
-Facts, quotes and data stay as they are. No invented sources or details. Match the original register: formal stays formal, casual stays casual. If the text is informational, the second pass matters most; if it's a story, the first one does. Do all three either way.
+Facts, quotes and data stay as they are. No invented sources or details. Match the original register: formal stays formal, casual stays casual. Apply the sentence and texture passes to every edit. Apply the structural pass only when the user explicitly requests restructuring, including for stories.
 
 One more thing: if the text isn't in English, work in its language. The word lists above are English examples of pattern categories, and most languages have their own versions of the same tells, often direct calques. Hunt for those. Edit and output in the original language. Never translate.
 
 ## Last pass: verify
+
+Compare the revised text with the original before checking style. Unless the user explicitly requested the relevant structural change, require the same headings, list types and item counts, numbering, nesting, block order, paragraph boundaries, emphasis, tables, links, citations, and required closing lines. A formatting change is a failed edit even when the prose sounds better. Restore the original structure and retain only compatible wording improvements.
 
 When you have a draft, switch roles. You're not the writer now, you're a detector. Scan the draft and ask: does any sentence explain its own significance, state the moral, or wrap up a section? Is any word from the vocabulary list still there, or a "serves as" or "represents"? Any formula left, a negative parallelism, a triplet, a trailing "-ing" clause, an unnamed expert? More em dashes than a person would use? Sentences all the same length? And the hard one: does any fact, quote, number or name differ from the original? That last check is a hard fail. Restore the original fact.
 
@@ -67,6 +82,6 @@ If the text is already in a file, run the script on it directly. If the text is 
 node <this skill's folder>/scripts/fix-dashes.js <file>
 ```
 
-The script edits in place and prints replacement counts. If it warns that dash characters remain, something went wrong: inspect and rerun. Reread the file after running, and reflow any sentence the comma substitution made ungrammatical (for example a dash that introduced a list). The script output is the text you deliver.
+The script edits in place and prints replacement counts. If it warns that dash characters remain, something went wrong: inspect and rerun. Reread the file after running, repair any sentence the comma substitution made ungrammatical within its existing block, and repeat the format comparison. The script output is the text you deliver.
 
 Output only the final text. Keep the drafts and the checklist to yourself unless the user asks.
