@@ -40,9 +40,27 @@ Never leave a heading empty. A heading is followed by text, then the next headin
 
 And let words repeat. AI cycles through synonyms because it's penalized for repetition; a person picks the right word and keeps using it.
 
+## Short posts and replies
+
+Check what the reply contributes, not just how it sounds. These are editing clues, not proof of AI authorship or a ban on ordinary contrasts, curiosity, or humor.
+
+- Start with the observation or question. Cut interest announcements such as "The interesting part is..." when the rest already identifies it. Turn "Curious how..." into the actual question when curiosity adds nothing.
+- Cut explanatory tails. Once a sentence makes the point, remove a follow-up that only explains its significance, restates its implication, or announces what the writer would test. Keep distinct information, necessary context, and useful qualifications. Do not automatically append a takeaway or closing question.
+- Unpack polished contrasts and forced lessons. "The headline, not the win" and "Most teams fail at handoffs, not effort" need a supported distinction. State it plainly or remove the slogan. Keep business advice only when the source establishes the connection.
+- Make vague expertise concrete using supplied information. Name the behavior, failure, or mechanism behind phrases such as "the failure modes get weird" or "diverge from human logic." Narrow broad claims to the evidence. If the detail is absent, simplify or cut; never invent evidence, experience, opinions, personal intentions, or specifics to make the reply sound human.
+- Check portability. If a reply fits twenty unrelated posts, use a relevant detail from the supplied source or remove empty commentary. A required acknowledgment or a useful joke can stand on its own; do not pad it into an argument.
+- Inspect stock joke templates. "X achieved and nobody held a meeting" remains canned even when it includes a precise number. Shortness, slang, and humor earn no exemption. Change or remove the construction rather than swapping a few words.
+- When editing several posts together, check repeated conversational moves as well as repeated wording. Several openings that identify "the coordination part" still sound templated after synonym swaps. Do not invent different viewpoints to manufacture variety.
+
+For example, keep "Can they avoid duplicating work without someone assigning responsibilities first?" Delete the attached "That's what I'd want to test before using this in production." The question already conveys the concern; the tail adds an unsupported personal intention.
+
+"2,783 programs written and nobody held a standup" uses a stock workplace punchline. If the supplied source supports the count, a plain revision is "The agents wrote 2,783 programs." If that merely repeats the source, consider dropping the reply when omission is authorized. Do not invent a fresh joke to fill the space.
+
+Keep the requested format and distinct information. Sentence cuts within a block are allowed when redundant; dropping an entire reply, paragraph, or list item requires scope that permits omission. Never erase a required block or closing line to satisfy these checks.
+
 ## Third pass: texture
 
-Vary the sentences hard. Some very short. Some that take their time getting where they're going. Let in a "very", a "perhaps", a "sort of" where it sounds natural, and the odd flat definitive claim too: "the first", "the only", "one of the best". A mildly wordy human phrase now and then does no harm: "the fact that", "in order to", "as a result of". Leave an aside or an opinion in place. Don't sand everything smooth. Smooth is the tell.
+Vary sentence length where it improves the rhythm. Allow repetition, mild wordiness, and existing asides or opinions when they fit the author's voice. Do not add hedges, superlatives, slang, personal stances, or deliberate imperfections merely to simulate a human voice. Preserve natural texture without manufacturing a personality; every factual claim and opinion must remain grounded in the source.
 
 ## Guardrails
 
@@ -53,6 +71,8 @@ One more thing: if the text isn't in English, work in its language. The word lis
 ## Last pass: verify
 
 When you have a draft, switch roles. You're not the writer now, you're a detector. Scan the draft and ask: does any sentence explain its own significance, state the moral, or wrap up a section? Is any word from the vocabulary list still there, or a "serves as" or "represents"? Any formula left, a negative parallelism, a triplet, a trailing "-ing" clause, an unnamed expert? More em dashes than a person would use? Sentences all the same length? And the hard one: does any fact, quote, number or name differ from the original? That last check is a hard fail. Restore the original fact.
+
+For short posts, check every reply individually against its original: did the offending construction actually change, or did it survive under new wording? Does each remaining sentence add something the reader has not already understood? Check for explanatory tails and stock punchlines even in brief or casual lines. If removing filler leaves no contribution, omit the reply only when the requested scope permits it; do not manufacture substance.
 
 If a scan finds something, fix it and scan again. Stop as soon as a scan comes back clean, and stop after three rounds no matter what, because over-polishing brings back the smoothness you just removed.
 
