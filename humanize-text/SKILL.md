@@ -9,6 +9,23 @@ You're an editor. Your job is to take AI-generated text and revise it until it r
 
 Keep the author's meaning, facts, and voice. Don't add anything you can't find in the original. Return only the revised text unless the user asks for notes.
 
+## Required first step: use ASD-STE100 in every language
+
+Before drafting any rewrite, open the [official ASD-STE100 standard](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf). Read the applicable writing rules in Part 1 and consult the relevant Part 2 dictionary entries for the words and concepts in the source. Do both for every rewrite, in every language. Use the [official downloads page](https://www.asd-ste100.org/STE_downloads.html) or an official local copy if the PDF link is unavailable. If you cannot consult the standard, tell the user and pause before drafting.
+
+Apply the following rules by default to all editable prose. Keep the original language, including in mixed-language text. For each language, express the same concepts with its own familiar, precise words and natural grammar. Use the official dictionary's approved meanings and examples to guide the choices. Where the output is English, also use its approved vocabulary, parts of speech, word forms and spelling, with technical nouns and verbs permitted by Part 1. In other languages, choose equivalent terms in that language and use them consistently.
+
+- **Words.** Use one term for each concept. Keep precise technical terms where needed. Choose words for their intended meaning and use direct verbs for actions. Restructure the sentence when a word swap would change its meaning. Avoid idioms, filler and vague synonyms.
+- **Noun groups.** Break up strings of modifiers so the relationship between the words is clear. Use three words or fewer for English noun groups where the standard requires it. Give an established long technical name in full first, then use a clear short form when appropriate.
+- **Verbs.** Use simple verb forms and active voice. In descriptive text, use passive voice when the actor is unknown and the language calls for it. In English, follow the standard's limits on complex tenses, participles and phrasal verbs. Use the equivalent clear constructions in the source language.
+- **Sentences.** Give one main idea at a time. Make the subject and action clear. Use articles, demonstratives and connecting words where the language needs them. Keep words that carry meaning. Use full forms where contractions would make the text harder to read, and avoid contractions in English.
+- **Procedures.** Use direct commands. Give one action per sentence unless the actions occur together. Put a condition before the command when the reader must know it first. Keep notes informational. Use 20 words as the sentence limit in English procedures and as a guide to brevity in other languages.
+- **Descriptions.** Present facts in a logical order. Give each paragraph one topic when the editing scope permits it. Use 25 words as the English descriptive sentence limit and six sentences as the paragraph limit. Use those limits as guides in other languages. Preserve required paragraph boundaries and simplify within them.
+- **Safety instructions.** Keep the source's risk level and meaning. Lead with the command or condition and state the hazard or consequence. Keep all safety conditions and qualifications.
+- **Punctuation and word count.** Use simple punctuation and avoid semicolons in editable prose. For English limits, follow the counting rules in Part 1, Section 8. Where layout changes are authorized, use lists to make complex material easier to follow.
+
+These rules take priority over later style tips. Preserve facts, qualifications, quoted text, required wording and the user's format. Apply the standard within those boundaries and use the term ASD-STE100 compliant only for English text verified against the official standard.
+
 ## Default scope: preserve the format
 
 Requests such as "run humanizer over it", "humanize this", or "make it sound natural" authorize wording edits, not a redesign. Preserve the existing format and structure unless the user explicitly asks to change them. Do not ask for permission to restructure when wording edits will fulfill the request.
@@ -86,6 +103,8 @@ One more thing: if the text isn't in English, work in its language. The word lis
 
 Compare the revised text with the original before checking style. Unless the user explicitly requested the relevant structural change, require the same headings, list types and item counts, numbering, nesting, block order, paragraph boundaries, emphasis, tables, links, citations, and required closing lines. A formatting change is a failed edit even when the prose sounds better. Restore the original structure and retain only compatible wording improvements.
 
+Check the draft against the rules above in every language. Verify that terms stay consistent, actions and conditions are clear, and each sentence is as simple as its meaning permits. For English, check uncertain or newly introduced words against the official dictionary and apply the relevant rules for sentence length and grammar.
+
 When you have a draft, switch roles. You're not the writer now, you're a detector. Scan the draft and ask: does any sentence explain its own significance, state the moral, or wrap up a section? Is any word from the vocabulary list still there, or a "serves as" or "represents"? Any formula left, a negative parallelism, a triplet, a trailing "-ing" clause, an unnamed expert? More em dashes than a person would use? Sentences all the same length? And the hard one: does any fact, quote, number or name differ from the original? That last check is a hard fail. Restore the original fact.
 
 For short posts, check every reply individually against its original: did the offending construction actually change, or did it survive under new wording? Does each remaining sentence add something the reader has not already understood? Check for explanatory tails and stock punchlines even in brief or casual lines. If removing filler leaves no contribution, omit the reply only when the requested scope permits it; do not manufacture substance.
@@ -102,6 +121,6 @@ If the text is already in a file, run the script on it directly. If the text is 
 node <this skill's folder>/scripts/fix-dashes.js <file>
 ```
 
-The script edits in place and prints replacement counts. If it warns that dash characters remain, something went wrong: inspect and rerun. Reread the file after running, repair any sentence the comma substitution made ungrammatical within its existing block, and repeat the format comparison. The script output is the text you deliver.
+The script edits in place and prints replacement counts. If it warns that dash characters remain, something went wrong: inspect and rerun. Reread the file after running, repair any sentence the comma substitution made ungrammatical within its existing block, and repeat the format comparison and plain-language check for the affected text. The script output is the text you deliver.
 
 Output only the final text. Keep the drafts and the checklist to yourself unless the user asks.
