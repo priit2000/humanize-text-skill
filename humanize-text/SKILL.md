@@ -113,6 +113,8 @@ If a scan finds something, fix it and scan again. Stop as soon as a scan comes b
 
 ## Final step: dash cleanup script (mandatory)
 
+The script first decodes HTML dash references, including named, decimal, hexadecimal, and escaped forms such as `&ndash;`, `&#8211;`, `&#x2013;`, and `&amp;ndash;`. It removes invisible soft hyphens. Other HTML references stay as they are.
+
 After the verify pass, always run the bundled script on the final text. It removes every typographic dash in two passes: first ` <dash> ` (space, dash, space) becomes `, ` (comma, space) for U+2010, U+2011, U+2012, U+2013, U+2014 (em dash), and U+2015; then any remaining dash character, now including the U+2212 minus sign, becomes a keyboard hyphen (U+002D). The minus sign skips pass 1 so "5 − 3" comes out as "5 - 3", not "5, 3".
 
 If the text is already in a file, run the script on it directly. If the text is inline, write it to a temp file first, run the script, and read the result back:
